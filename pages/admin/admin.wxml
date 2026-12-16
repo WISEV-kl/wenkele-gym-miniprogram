@@ -1,0 +1,82 @@
+<view class="page">
+  <view class="state-card" wx:if="{{authState === 'checking'}}">
+    <text class="state-title">正在加载…</text>
+  </view>
+
+  <view class="state-card" wx:elif="{{authState === 'signed-out'}}">
+    <text class="state-title">馆主登录</text>
+    <text class="state-desc">邮箱收验证码登录，无需密码</text>
+    <login-panel bind:signedin="onSignedIn" />
+  </view>
+
+  <view wx:else>
+    <!-- 多店切换 -->
+    <view class="shop-switch" wx:if="{{shops.length > 1}}">
+      <text class="switch-label">切换门店</text>
+      <scroll-view scroll-x class="switch-row">
+        <text class="switch-chip {{shop.id === shopCode ? 'on' : ''}}"
+              wx:for="{{shops}}" wx:key="id" data-id="{{shop.id}}" bindtap="switchShop">{{shop.name}}</text>
+      </scroll-view>
+    </view>
+
+    <!-- 建店（无店 或 想再加一家） -->
+    <view class="section">
+      <text class="section-title">{{currentShop ? '新增门店' : '1. 创建门店'}}</text>
+      <input class="input" placeholder="输入健身房名称" maxlength="30" value="{{shopName}}" bindinput="onNameInput" />
+      <button class="primary-btn" bindtap="createShop">创建门店</button>
+    </view>
+
+    <!-- 当前门店 -->
+    <view class="section shop-card" wx:if="{{currentShop}}">
+      <text class="section-title">当前门店：{{currentShop.name}}</text>
+      <view class="code-row" bindtap="copyCode">
+        <text class="code-label">门店码（顾客输入/分享这个）</text>
+        <text class="code-value">{{shopCode}}</text>
+        <text class="code-copy">{{codeCopied ? '已复制' : '点复制'}}</text>
+      </view>
+      <button class="share-btn" open-type="share">分享本店给朋友（点开直达）</button>
+      <view class="sub-actions">
+        <text class="sub-btn" bindtap="renameShop">改名</text>
+        <text class="sub-btn" bindtap="rotateCode">换码</text>
+        <text class="sub-btn danger" bindtap="deleteShop">删除</text>
+      </view>
+    </view>
+
+    <!-- 器械勾选 -->
+    <view class="section" wx:if="{{currentShop}}">
+      <text class="section-title">2. 勾选本店器械</text>
+      <text class="hint">点图片卡片选中/取消，只选店里实际有的</text>
+      <view class="equip-group" wx:for="{{groups}}" wx:for-item="g" wx:key="group">
+        <text class="group-title">{{g.group}}</text>
+        <view class="equip-grid">
+          <view class="equip-card {{it.checked ? 'checked' : ''}}"
+                wx:for="{{g.items}}" wx:for-item="it" wx:key="key"
+                data-key="{{it.key}}" bindtap="toggleEquip">
+            <image class="equip-img" src="{{it.image}}" mode="aspectFit" />
+            <text class="equip-name">{{it.name}}</text>
+            <text class="equip-desc">{{it.desc}}</text>
+          </view>
+        </view>
+      </view>
+      <button class="primary-btn" loading="{{saving}}" bindtap="saveEquip">保存器械清单</button>
+      <button class="ghost-btn" bindtap="goGym">看会员端效果 →</button>
+    </view>
+
+    <!-- 数据看板 -->
+    <view class="section" wx:if="{{currentShop}}">
+      <text class="section-title">3. 使用数据</text>
+      <view class="stat-row">
+        <view class="stat-box"><text class="stat-num">{{stats.total}}</text><text class="stat-label">累计训练</text></view>
+        <view class="stat-box"><text class="stat-num">{{stats.today}}</text><text class="stat-label">今日</text></view>
+        <view class="stat-box"><text class="stat-num">{{stats.visitors}}</text><text class="stat-label">会员数</text></view>
+      </view>
+      <view class="top-title" wx:if="{{stats.topActions.length}}">热门动作</view>
+      <view class="top-row" wx:for="{{stats.topActions}}" wx:key="name">
+        <text class="top-name">{{item.name}}</text><text class="top-n">{{item.n}} 次</text>
+      </view>
+      <text class="hint" wx:if="{{stats.total === 0}}">还没有训练记录，会员出方案后自动统计</text>
+    </view>
+
+    <text class="msg" wx:if="{{msg}}">{{msg}}</text>
+  </view>
+</view>

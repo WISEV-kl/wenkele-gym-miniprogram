@@ -1,0 +1,59 @@
+<view class="page">
+  <!-- 进店 -->
+  <view class="card" wx:if="{{step === 'enter'}}">
+    <text class="title">扫码进店</text>
+    <text class="hint">输入门店码，看这家店今天能练什么</text>
+    <input class="input" placeholder="如 HSZ2E8" maxlength="12" value="{{loc}}" bindinput="onLocInput" />
+    <button class="primary-btn" bindtap="enterShop">进店</button>
+    <text class="error" wx:if="{{error}}">{{error}}</text>
+  </view>
+
+  <!-- 问卷 -->
+  <view class="card" wx:elif="{{step === 'survey'}}">
+    <text class="store-name">{{shopName}}</text>
+    <text class="hint">答 3 题，30 秒出今日训练</text>
+
+    <text class="q-title">1. 哪里不舒服？</text>
+    <view class="chip-row">
+      <view class="chip {{injuryIndex === index ? 'on' : ''}}" wx:for="{{injuries}}" wx:key="*this" data-i="{{index}}" bindtap="pickInjury">{{item}}</view>
+    </view>
+
+    <text class="q-title">2. 训练基础？</text>
+    <view class="chip-row">
+      <view class="chip {{expIndex === index ? 'on' : ''}}" wx:for="{{experiences}}" wx:key="*this" data-i="{{index}}" bindtap="pickExp">{{item}}</view>
+    </view>
+
+    <text class="q-title">3. 今天多久？</text>
+    <view class="chip-row">
+      <view class="chip {{minIndex === index ? 'on' : ''}}" wx:for="{{minutes}}" wx:key="*this" data-i="{{index}}" bindtap="pickMin">{{item}}分钟</view>
+    </view>
+
+    <button class="primary-btn" bindtap="makePlan">看今天练什么 →</button>
+  </view>
+
+  <!-- 动作卡 -->
+  <view wx:else>
+    <view class="result-head">
+      <text class="title">今日训练</text>
+      <text class="hint" wx:if="{{plan.notice}}">{{plan.notice}}</text>
+    </view>
+
+    <view class="action-card" wx:for="{{plan.actions}}" wx:key="name">
+      <image class="action-img" src="{{item.equipmentImg}}" mode="aspectFit" />
+      <view class="action-body">
+        <text class="action-name">{{index + 1}}. {{item.name}}</text>
+        <text class="action-equip">器械：{{item.equipmentName}}</text>
+        <text class="action-detail">{{item.sets}} · {{item.reps}} · 休息{{item.rest}}</text>
+        <text class="action-target">练：{{item.target}}</text>
+        <text class="action-cue" wx:if="{{item.cue}}">要点：{{item.cue}}</text>
+        <view class="demo-btn" data-kw="{{item.demoKeyword}}" bindtap="copyDemo">复制教学搜索词</view>
+      </view>
+    </view>
+
+    <view class="empty-card" wx:if="{{!plan.hasPlan}}">
+      <text>本店器械暂无匹配动作，建议补充器械或咨询馆主。</text>
+    </view>
+    <button class="ghost-btn" bindtap="back">重新选条件</button>
+    <button class="share-btn" open-type="share">分享给朋友 · 一起练</button>
+  </view>
+</view>

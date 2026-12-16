@@ -1,0 +1,27 @@
+<view class="page">
+  <view class="hero">
+    <text class="eyebrow">WENKELE FITNESS</text>
+    <text class="title">温可乐健身</text>
+    <text class="subtitle">扫码进店，今天练什么一目了然</text>
+  </view>
+
+  <view class="entry-card" bindtap="goAdmin">
+    <view class="entry-icon owner">馆</view>
+    <view class="entry-body">
+      <text class="entry-title">我是馆主</text>
+      <text class="entry-desc">建门店、勾器械、生成门店小程序码</text>
+    </view>
+    <text class="entry-arrow">→</text>
+  </view>
+
+  <view class="entry-card" bindtap="goGym">
+    <view class="entry-icon guest">练</view>
+    <view class="entry-body">
+      <text class="entry-title">我是会员</text>
+      <text class="entry-desc">输入门店码，答 3 题看今日训练</text>
+    </view>
+    <text class="entry-arrow">→</text>
+  </view>
+
+  <view class="footnote">场馆器械不同，训练方案也不同</view>
+</view>

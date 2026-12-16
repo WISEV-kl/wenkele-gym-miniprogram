@@ -1,0 +1,10 @@
+{
+  "name": "wenkele-gym-miniprogram",
+  "version": "1.0.0",
+  "private": true,
+  "description": "温可乐健身门店小程序",
+  "dependencies": {
+    "@tencent-ai/workbuddy-analytics": "^0.1.3",
+    "@tencent-ai/workbuddy-cloud-sdk": "dev"
+  }
+}
