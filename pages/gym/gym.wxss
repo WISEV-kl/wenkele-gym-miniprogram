@@ -23,3 +23,4 @@
 .demo-btn { display: inline-block; margin-top: 16rpx; padding: 10rpx 24rpx; border: 2rpx solid #1976D2; border-radius: 8rpx; color: #1976D2; font-size: 24rpx; }
 .empty-card { padding: 48rpx 32rpx; border-radius: 20rpx; background: #fff; color: #666; font-size: 28rpx; text-align: center; }
 .share-btn { margin-top: 16rpx; background: #E8F5E9; color: #2E7D32; border: none; font-size: 28rpx; border-radius: 12rpx; }
+.history-btn { margin-top: 16rpx; background: #fff; color: #1976D2; border: 2rpx solid #1976D2; font-size: 28rpx; border-radius: 12rpx; }

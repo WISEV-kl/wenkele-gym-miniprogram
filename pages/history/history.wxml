@@ -1,0 +1,38 @@
+<view class="page">
+  <view class="state-card" wx:if="{{state === 'loading'}}">
+    <text class="state-title">加载中…</text>
+  </view>
+
+  <view class="state-card" wx:elif="{{state === 'empty'}}">
+    <text class="state-title">还没有训练记录</text>
+    <text class="state-desc">去练一次，这里就会记下来</text>
+    <button class="primary-btn" bindtap="back">去训练</button>
+  </view>
+
+  <view class="state-card" wx:elif="{{state === 'error'}}">
+    <text class="state-title">加载失败</text>
+    <text class="state-desc">{{error}}</text>
+    <button class="primary-btn" bindtap="retry">重试</button>
+  </view>
+
+  <view wx:else>
+    <view class="stat-row">
+      <view class="stat-box"><text class="stat-num">{{stats.total}}</text><text class="stat-label">累计训练</text></view>
+      <view class="stat-box"><text class="stat-num">{{stats.streak}}</text><text class="stat-label">连续天数</text></view>
+      <view class="stat-box"><text class="stat-num small">{{stats.lastDate}}</text><text class="stat-label">最近训练</text></view>
+    </view>
+
+    <view class="group" wx:for="{{groups}}" wx:for-item="g" wx:key="loc">
+      <text class="group-title">{{g.loc}}</text>
+      <view class="record" wx:for="{{g.items}}" wx:for-item="r" wx:key="id">
+        <view class="record-head">
+          <text class="record-date">{{r.date}}</text>
+          <text class="record-cond" wx:if="{{r.condition}}">{{r.condition}}</text>
+        </view>
+        <view class="action-list">
+          <text class="action-chip" wx:for="{{r.actions}}" wx:for-item="a" wx:key="*this">{{a}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

@@ -53,6 +53,7 @@
     <view class="empty-card" wx:if="{{!plan.hasPlan}}">
       <text>本店器械暂无匹配动作，建议补充器械或咨询馆主。</text>
     </view>
+    <button class="history-btn" bindtap="goHistory">我的训练记录 →</button>
     <button class="ghost-btn" bindtap="back">重新选条件</button>
     <button class="share-btn" open-type="share">分享给朋友 · 一起练</button>
   </view>

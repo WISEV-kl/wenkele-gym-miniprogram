@@ -1,0 +1,18 @@
+.page { box-sizing: border-box; min-height: 100vh; padding: 32rpx; background: #F7F9F7; }
+.state-card { box-sizing: border-box; margin-top: 80rpx; padding: 56rpx 32rpx; border-radius: 24rpx; background: #fff; text-align: center; }
+.state-title { display: block; font-size: 34rpx; font-weight: 600; color: #1A1F1B; }
+.state-desc { display: block; margin-top: 16rpx; font-size: 26rpx; color: #666; }
+.primary-btn { margin-top: 28rpx; background: #2E7D32; color: #fff; font-size: 28rpx; border-radius: 12rpx; }
+.stat-row { display: flex; margin-bottom: 32rpx; }
+.stat-box { flex: 1; display: flex; flex-direction: column; align-items: center; margin-right: 12rpx; padding: 24rpx 0; background: #fff; border-radius: 16rpx; }
+.stat-num { font-size: 44rpx; font-weight: 700; color: #2E7D32; }
+.stat-num.small { font-size: 26rpx; margin-top: 10rpx; }
+.stat-label { margin-top: 8rpx; font-size: 24rpx; color: #666; }
+.group { margin-bottom: 28rpx; }
+.group-title { display: block; margin-bottom: 16rpx; padding-left: 12rpx; border-left: 6rpx solid #2E7D32; font-size: 28rpx; font-weight: 600; }
+.record { box-sizing: border-box; margin-bottom: 16rpx; padding: 24rpx; border-radius: 16rpx; background: #fff; }
+.record-head { display: flex; justify-content: space-between; align-items: center; }
+.record-date { font-size: 30rpx; font-weight: 600; color: #1A1F1B; }
+.record-cond { font-size: 22rpx; color: #888; }
+.action-list { display: flex; flex-wrap: wrap; margin-top: 16rpx; }
+.action-chip { margin: 0 12rpx 12rpx 0; padding: 8rpx 18rpx; border-radius: 8rpx; background: #E8F5E9; color: #1B5E20; font-size: 24rpx; }

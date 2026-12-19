@@ -2,7 +2,8 @@
   "pages": [
     "pages/index/index",
     "pages/admin/admin",
-    "pages/gym/gym"
+    "pages/gym/gym",
+    "pages/history/history"
   ],
   "window": {
     "navigationBarTitleText": "温可乐健身",

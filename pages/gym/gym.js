@@ -91,6 +91,8 @@ Page({
 
   back() { this.setData({ step: 'enter', plan: null }) },
 
+  goHistory() { wx.navigateTo({ url: '/pages/history/history' }) },
+
   // 教学视频：小程序不能开外链，复制关键词让用户去搜索
   copyDemo(e) {
     const kw = e.currentTarget.dataset.kw
